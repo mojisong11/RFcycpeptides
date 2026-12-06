@@ -1,0 +1,20 @@
+defaults:
+  - train_logging
+  - _self_
+
+log_learning_rate_callback:
+  log_every_n: 25 # default 10
+
+log_af3_training_losses_callback:
+  log_full_batch_losses: False
+  log_every_n: 25 # default 10
+  loss_keys_to_keep:
+    - total_loss
+    - mse_loss_mean
+    - disulfide_bond_loss
+    - disulfide_dist_loss
+    - disulfide_angle_loss
+    - disulfide_chi3_loss
+    - mean_pred_sg_sg_dist
+    - mean_true_sg_sg_dist
+    - n_disulfide_bonds

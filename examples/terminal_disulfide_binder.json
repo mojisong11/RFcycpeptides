@@ -1,0 +1,49 @@
+{
+  "terminal_disulfide_L14": {
+    "dialect": 2,
+    "infer_ori_strategy": "hotspots",
+    "input": "/absolute/path/to/target.pdb",
+    "contig": "14-14,/0,A1-100",
+    "select_hotspots": {
+      "A25": "CA,CB"
+    },
+    "is_non_loopy": true,
+    "extra": {
+      "cyclization_type": "disulfide",
+      "design_chain_length": 14,
+      "use_cyclic_pos_matrix": false,
+      "use_disulfide_pos_matrix": false,
+      "design_chain_id": "A",
+      "design_label_chain_id": "A",
+      "design_auth_chain_id": "A",
+      "receptor_chain_ids": ["B"],
+      "receptor_auth_chain_ids": ["A"],
+      "materialize_aa_constraints_as_fixed_sequence": true,
+      "fixed_sequence_atom14_scheme": "dense",
+      "aa_constraints": {
+        "1": ["CYS"],
+        "14": ["CYS"]
+      },
+      "disulfide_pairs": [[1, 14]],
+      "n_disulfides": 1,
+      "design_seq_pos_to_residue_key": {
+        "1": {
+          "chain_id": "A",
+          "res_id": 1,
+          "ins_code": "",
+          "res_name": "CYS",
+          "label_seq_id": 1,
+          "local_res_name": "CYS"
+        },
+        "14": {
+          "chain_id": "A",
+          "res_id": 14,
+          "ins_code": "",
+          "res_name": "CYS",
+          "label_seq_id": 14,
+          "local_res_name": "CYS"
+        }
+      }
+    }
+  }
+}

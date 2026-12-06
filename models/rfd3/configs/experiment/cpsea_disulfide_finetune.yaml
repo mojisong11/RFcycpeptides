@@ -1,0 +1,37 @@
+# @package _global_
+
+defaults:
+  - override /logger: csv
+  - _self_
+
+name: cpsea_disulfide_finetune
+tags: [cpsea, disulfide, token_bond, cyclic, peptide_binder]
+ckpt_path: rfd3
+
+model:
+  net:
+    token_initializer:
+      relative_position_encoding:
+        # Cyclic RPE is reserved for head-to-tail amide rings. Disulfide rings
+        # retain linear sequence positions and are conditioned by token_bonds.
+        use_cyclic_pos_matrix: false
+
+trainer:
+  # One complete pass over the official CPSea DISULFIDE partition per epoch.
+  n_examples_per_epoch: 309967
+  checkpoint_every_n_epochs: 1
+  validate_every_n_epochs: 4
+  max_epochs: 1000
+  loss:
+    disulfide_sg_distance_loss:
+      enabled: true
+      w_angle: 1.0
+      w_dihedral: 1.0
+
+datasets:
+  global_transform_args:
+    provide_reference_conformer_when_unmasked: false
+    generate_conformers_for_fixed_sequence_proteins: false
+    meta_conditioning_probabilities:
+      add_global_is_non_loopy_feature: 1.0
+      add_ppi_hotspots: 1.0

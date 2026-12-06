@@ -1,0 +1,42 @@
+{
+  "terminal_head_to_tail_L14": {
+    "dialect": 2,
+    "infer_ori_strategy": "hotspots",
+    "input": "/absolute/path/to/target.pdb",
+    "contig": "14-14,/0,A1-100",
+    "select_hotspots": {
+      "A25": "CA,CB"
+    },
+    "is_non_loopy": true,
+    "extra": {
+      "cyclization_type": "head_to_tail",
+      "design_chain_length": 14,
+      "use_cyclic_pos_matrix": true,
+      "design_chain_id": "A",
+      "design_label_chain_id": "A",
+      "design_auth_chain_id": "A",
+      "receptor_chain_ids": ["B"],
+      "receptor_auth_chain_ids": ["A"],
+      "head_to_tail_pairs": [[1, 14]],
+      "n_head_to_tail_bonds": 1,
+      "design_seq_pos_to_residue_key": {
+        "1": {
+          "chain_id": "A",
+          "res_id": 1,
+          "ins_code": "",
+          "res_name": "ALA",
+          "label_seq_id": 1,
+          "local_res_name": "ALA"
+        },
+        "14": {
+          "chain_id": "A",
+          "res_id": 14,
+          "ins_code": "",
+          "res_name": "ALA",
+          "label_seq_id": 14,
+          "local_res_name": "ALA"
+        }
+      }
+    }
+  }
+}

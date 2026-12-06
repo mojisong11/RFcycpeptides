@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+
+# Local model/data products (not distributed)
+checkpoints/
+datasets/
+training/
+inference_outputs/
+outputs/
+*.ckpt
+*.log
+
+# Build products
+build/
+dist/
+*.egg-info/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store

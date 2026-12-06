@@ -1,0 +1,4 @@
+# @package _global_
+defaults:
+  - inference_engine: rfdiffusion3
+  - _self_
